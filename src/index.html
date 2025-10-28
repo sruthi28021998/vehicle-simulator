@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vehicle Route Simulator</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha512-sA+Qxw0k0sY2y3Xv6k7f1r4xZ0v1rPq2bqD5zM6z5W3E1gE3h1cC6wzq8oZ7JZ7jFQpY/tl3wq7e7Jb3z7Q0w=="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Vehicle Route Simulator</h1>
+      <div class="controls">
+        <button id="playPauseBtn" title="Play / Pause">Play</button>
+        <label class="label-inline">Speed:
+          <select id="speedSelect" aria-label="Playback speed">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+          </select>
+        </label>
+        <button id="resetBtn" title="Reset">Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="map" role="application" aria-label="Map"></div>
+
+      <aside id="info">
+        <h2>Vehicle Data</h2>
+        <div class="info-row"><strong>Coords:</strong> <span id="coords">—</span></div>
+        <div class="info-row"><strong>Timestamp:</strong> <span id="timestamp">—</span></div>
+        <div class="info-row"><strong>Elapsed:</strong> <span id="elapsed">—</span></div>
+        <div class="info-row"><strong>Speed:</strong> <span id="speed">—</span></div>
+        <div class="info-row"><strong>Progress:</strong> <span id="progress">—</span></div>
+        <div class="muted">Data source: <code>dummy-route.json</code></div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>Responsive. Works on desktop & mobile. Leaflet map, route animation with interpolation.</small>
+    </footer>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha512-XQoYMqMTK8Lvdlx3a2g4cC3k2f4zHkn2u6g5Y5s5Z3b1Fh9j7qF7m6m4k3J7YzQn1f9n1s1b1a1f1z1w1A=="
+    crossorigin=""
+  ></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
